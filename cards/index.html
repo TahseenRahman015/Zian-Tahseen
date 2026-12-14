@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zian & Tahseen · The Akdh</title>
+  <meta name="description" content="Together with their families, Zian Rahman Farisa & Tahseen Rahman invite you to their Akdh — Saturday, 2nd January 2027, 7:30 PM, Impetus Lounge Dhaka.">
+  <meta name="theme-color" content="#e9c3c9">
+
+  <!-- Link preview (WhatsApp / Facebook / iMessage) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zian & Tahseen · The Akdh">
+  <meta property="og:description" content="Saturday, 2nd January 2027 · 7:30 PM · Impetus Lounge Dhaka. Tap to open your invitation.">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/img/bg-portrait.jpg" media="(max-aspect-ratio: 1/1)">
+  <link rel="preload" as="image" href="assets/img/bg-landscape.jpg" media="(min-aspect-ratio: 1/1)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Galada&family=Noto+Serif+Bengali:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+
+  <!-- shared gradients & symbols (filled by art.js) -->
+  <svg id="defs" class="defs" aria-hidden="true" focusable="false"></svg>
+
+  <!-- the surface the card rests on: satin-pink paper in soft window light -->
+  <div class="room" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- ============ PAGE 1 · ENVELOPE ============ -->
+  <section class="intro" id="intro" aria-label="Invitation envelope">
+    <div class="hall" aria-hidden="true">
+      <svg id="hallBack"></svg>
+      <svg id="hallFront"></svg>
+      <svg id="hallLights"></svg>
+    </div>
+    <div class="intro__inner">
+      <p class="intro__kicker" data-i18n="introKicker">You are cordially invited</p>
+      <div class="envelope" id="envelope">
+        <div class="envelope__back"></div>
+        <div class="envelope__letter">
+          <span class="letter__small" data-i18n="letterSmall">The Akdh of</span>
+          <span class="letter__names" data-i18n="namesShort">Zian &amp; Tahseen</span>
+          <img class="letter__orn" src="assets/img/fl-trio.webp" alt="" aria-hidden="true" decoding="async">
+          <span class="letter__date" data-i18n="letterDate">02 · 01 · 2027</span>
+        </div>
+        <!-- the photographed envelope, split along the flap so the flap can fold open -->
+        <div class="envelope__front" aria-hidden="true"></div>
+        <div class="envelope__flap"><div class="flap__face"></div></div>
+        <button class="seal" id="seal" type="button" data-i18n-aria="sealAria" aria-label="Open the invitation">
+          <svg id="sealSvg" aria-hidden="true"></svg>
+        </button>
+      </div>
+      <p class="intro__hint" data-i18n="introHint">Tap the seal to open</p>
+    </div>
+  </section>
+
+  <!-- floating controls -->
+  <div class="controls">
+    <button class="music" id="musicBtn" type="button" aria-label="Pause music" hidden>
+      <svg class="music__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path class="spk" d="M3.5 9.2h3.6L12 5v14l-4.9-4.2H3.5z"/>
+        <g class="waves"><path d="M15.2 9.3a4 4 0 0 1 0 5.4"/><path d="M17.8 6.8a7.5 7.5 0 0 1 0 10.4"/></g>
+        <g class="mute"><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></g>
+      </svg>
+    </button>
+    <button class="lang" id="langBtn" type="button" lang="bn" data-i18n-aria="langAria" aria-label="বাংলায় দেখুন">বাংলা</button>
+  </div>
+
+  <!-- ============ PAGE 2 · THE CARD, COUNTDOWN, VENUE ============ -->
+  <main id="main">
+
+    <!-- the invitation card -->
+    <section class="sec sec--card">
+      <svg class="prop prop--drape" id="propDrape" aria-hidden="true"></svg>
+      <article class="card" id="card">
+        <div class="card__paper" id="cardPaper">
+          <svg class="card__frame" id="cardFrame" aria-hidden="true"></svg>
+          <!-- watercolour florals in two corners (the guest's reference art, cut from its paper) -->
+          <div class="card__corner card__corner--tl" aria-hidden="true">
+            <img class="fl fl--main" src="assets/img/fl-bouquet.webp" alt="" decoding="async">
+            <img class="fl fl--a" src="assets/img/fl-bloom1.webp" alt="" decoding="async">
+            <img class="fl fl--b" src="assets/img/fl-bloom2.webp" alt="" decoding="async">
+          </div>
+          <div class="card__corner card__corner--br" aria-hidden="true">
+            <img class="fl fl--main" src="assets/img/fl-stem.webp" alt="" decoding="async">
+            <img class="fl fl--a" src="assets/img/fl-bloom2.webp" alt="" decoding="async">
+            <img class="fl fl--b" src="assets/img/fl-bloom1.webp" alt="" decoding="async">
+          </div>
+
+          <div class="card__body">
+            <p class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+            <p class="card__small" data-i18n="bismillahTr"></p>
+
+            <p class="card__caps card__caps--top" data-i18n="cardTogether"></p>
+            <h1 class="names" aria-label="Zian and Tahseen">
+              <svg id="namesSvg" viewBox="0 0 800 540" aria-hidden="true">
+                <!-- shaves a hair off every stroke: same font and colour, finer letters -->
+                <defs><filter id="f-thin" x="-5%" y="-10%" width="110%" height="120%"><feMorphology operator="erode" radius="1.1"/></filter><filter id="f-thin-m" x="-5%" y="-10%" width="110%" height="120%"><feMorphology operator="erode" radius="2.1"/></filter><filter id="f-thin-bn" x="-5%" y="-10%" width="110%" height="120%"><feMorphology operator="erode" radius="4.2"/></filter><filter id="f-thin-bn-m" x="-5%" y="-10%" width="110%" height="120%"><feMorphology operator="erode" radius="4.4"/></filter></defs>
+                <text class="names__line n1" x="400" y="180">Zian</text>
+                <line class="names__rule" x1="200" y1="270" x2="320" y2="270"/>
+                <text class="names__amp" x="400" y="286">&amp;</text>
+                <line class="names__rule" x1="480" y1="270" x2="600" y2="270"/>
+                <text class="names__line n2" x="400" y="455">Tahseen</text>
+              </svg>
+            </h1>
+            <p class="card__caps" data-i18n="cardRequest"></p>
+
+            <div class="rule-orn" aria-hidden="true"><span></span><svg viewBox="-7 -7 14 14"><use href="#sym-sparkle"/></svg><span></span></div>
+
+            <h2 class="person" data-i18n="brideName"></h2>
+            <p class="parents" data-i18n="brideParents"></p>
+            <p class="amp" data-i18n="ampWord" aria-hidden="true">&amp;</p>
+            <h2 class="person" data-i18n="groomName"></h2>
+            <p class="parents" data-i18n="groomParents"></p>
+
+            <div class="date-row">
+              <span class="date-side" data-i18n="dDay">Saturday</span>
+              <strong class="date-num" data-i18n="dNum">02</strong>
+              <span class="date-side" data-i18n="dTimeFull">7:30 PM</span>
+              <span class="date-month" data-i18n="dMonth">January 2027</span>
+            </div>
+
+            <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-6.5-7-6.5-12a6.5 6.5 0 0 1 13 0c0 5-6.5 12-6.5 12Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+            <p class="card__venue" data-i18n="venueName">Impetus Lounge Dhaka</p>
+            <p class="card__venue-addr" data-i18n="cardVenueAddr"></p>
+
+            <div class="tagline">
+              <p data-i18n="tagline">A new chapter begins</p>
+              <div class="rule-orn" aria-hidden="true"><span></span><svg viewBox="-7 -7 14 14"><use href="#sym-sparkle"/></svg><span></span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <span class="bf bf--7" aria-hidden="true"><img src="assets/img/bfly-2.webp" alt="" decoding="async"></span>
+      <span class="bf bf--1" aria-hidden="true"><img src="assets/img/bfly-1.webp" alt="" decoding="async"></span>
+      <span class="bf bf--2" aria-hidden="true"><img src="assets/img/bfly-2.webp" alt="" decoding="async"></span>
+      <div class="scroll-cue" id="scrollCue" aria-hidden="true"><span data-i18n="scrollCue">Scroll down</span><i></i></div>
+    </section>
+
+    <!-- countdown -->
+    <section class="sec sec--count">
+      <span class="bf bf--3" aria-hidden="true"><img src="assets/img/bfly-2.webp" alt="" decoding="async"></span>
+      <h2 class="script-title" data-i18n="countTitle">Counting down to the evening</h2>
+      <div class="count-card">
+      <div class="countdown" id="countdown">
+        <div class="orb" data-unit="d"><span class="orb__num"><b>--</b></span><small data-i18n="uDays">Days</small></div>
+        <div class="orb" data-unit="h"><span class="orb__num"><b>--</b></span><small data-i18n="uHours">Hours</small></div>
+        <div class="orb" data-unit="m"><span class="orb__num"><b>--</b></span><small data-i18n="uMinutes">Minutes</small></div>
+        <div class="orb" data-unit="s"><span class="orb__num"><b>--</b></span><small data-i18n="uSeconds">Seconds</small></div>
+      </div>
+      <p class="count-done" id="countDone" hidden data-i18n="countDone"></p>
+      </div>
+    </section>
+
+    <!-- venue -->
+    <section class="sec sec--venue">
+      <div class="panel" id="venuePanel">
+        <img class="panel__art" id="archArt" src="assets/img/arch-garland.webp" alt="" aria-hidden="true" decoding="async">
+        <h2 class="script-title" data-i18n="venueTitle">The Venue</h2>
+        <p class="kicker" data-i18n="venueEvent">The Akdh</p>
+        <p class="venue__when" data-i18n="venueWhen"></p>
+        <h3 class="venue__name" data-i18n="venueName"></h3>
+        <p class="venue__addr" data-i18n="venueAddr"></p>
+        <div class="btns">
+          <a class="btn" id="mapBtn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+            <span data-i18n="btnMap">Open in Maps</span>
+          </a>
+          <a class="btn" id="dirBtn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3 12.7 2.3a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4ZM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5Z"/></svg>
+            <span data-i18n="btnDir">Get Directions</span>
+          </a>
+          <a class="btn btn--solid" id="calBtn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 16H5V9h14v11ZM7 11h5v5H7v-5Z"/></svg>
+            <span data-i18n="btnCal">Add to Calendar</span>
+          </a>
+        </div>
+      </div>
+
+      <span class="bf bf--4" aria-hidden="true"><img src="assets/img/bfly-1.webp" alt="" decoding="async"></span>
+      <span class="bf bf--5" aria-hidden="true"><img src="assets/img/bfly-2.webp" alt="" decoding="async"></span>
+    </section>
+
+    <!-- contact -->
+    <section class="sec sec--contact">
+      <div class="contact" id="contact">
+        <img class="contact__orn" src="assets/img/fl-trio.webp" alt="" aria-hidden="true" decoding="async">
+        <p class="kicker" data-i18n="contactKicker">For additional information</p>
+        <h2 class="script-title" data-i18n="contactTitle">Get in Touch</h2>
+        <p class="contact__note" data-i18n="contactNote">For any queries regarding the Akdh, please feel free to contact</p>
+        <div class="contact__list" id="contactList"></div>
+      </div>
+      <span class="bf bf--6" aria-hidden="true"><img src="assets/img/bfly-1.webp" alt="" decoding="async"></span>
+      <div class="ground" id="ground" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <audio id="bgm" src="assets/audio/music.mp3" loop preload="none"></audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
