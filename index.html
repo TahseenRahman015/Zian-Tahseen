@@ -8,23 +8,29 @@
   <meta name="theme-color" content="#e9c3c9">
 
   <!-- Link preview (WhatsApp / Facebook / iMessage) -->
+  <meta name="description" content="You're invited! Saturday, 2 January 2027 · 7:30 PM · Impetus Lounge Dhaka">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Zian & Tahseen · The Akdh">
-  <meta property="og:description" content="Saturday, 2nd January 2027 · 7:30 PM · Impetus Lounge Dhaka. Tap to open your invitation.">
   <meta property="og:url" content="https://tahseenrahman015.github.io/Zian-Tahseen/">
-  <meta property="og:image" content="https://tahseenrahman015.github.io/Zian-Tahseen/assets/og-image.jpg">
+  <meta property="og:title" content="Zian &amp; Tahseen — The Akdh">
+  <meta property="og:description" content="You're invited! Saturday, 2 January 2027 · 7:30 PM · Impetus Lounge Dhaka">
+  <meta property="og:image" content="https://tahseenrahman015.github.io/Zian-Tahseen/assets/preview.jpg">
+  <meta property="og:image:secure_url" content="https://tahseenrahman015.github.io/Zian-Tahseen/assets/preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zian &amp; Tahseen Akdh invitation">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://tahseenrahman015.github.io/Zian-Tahseen/assets/og-image.jpg">
+  <meta name="twitter:title" content="Zian &amp; Tahseen — The Akdh">
+  <meta name="twitter:description" content="You're invited! Saturday, 2 January 2027 · 7:30 PM · Impetus Lounge Dhaka">
+  <meta name="twitter:image" content="https://tahseenrahman015.github.io/Zian-Tahseen/assets/preview.jpg">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/img/bg-portrait.jpg" media="(max-aspect-ratio: 1/1)">
   <link rel="preload" as="image" href="assets/img/bg-landscape.jpg" media="(min-aspect-ratio: 1/1)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Galada&family=Noto+Serif+Bengali:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Galada&family=Mea+Culpa&family=Hind+Siliguri:wght@400;500;600&family=Tiro+Bangla&family=Noto+Serif+Bengali:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="is-locked">
@@ -103,15 +109,14 @@
 
             <p class="card__caps card__caps--top" data-i18n="cardTogether"></p>
             <h1 class="names" aria-label="Zian and Tahseen">
-              <svg id="namesSvg" viewBox="0 0 800 540" aria-hidden="true">
-                <!-- shaves a hair off every stroke: same font and colour, finer letters -->
-                <defs><filter id="f-thin" x="-5%" y="-10%" width="110%" height="120%"><feMorphology operator="erode" radius="1.1"/></filter><filter id="f-thin-m" x="-5%" y="-10%" width="110%" height="120%"><feMorphology operator="erode" radius="2.1"/></filter><filter id="f-thin-bn" x="-5%" y="-10%" width="110%" height="120%"><feMorphology operator="erode" radius="4.2"/></filter><filter id="f-thin-bn-m" x="-5%" y="-10%" width="110%" height="120%"><feMorphology operator="erode" radius="4.4"/></filter></defs>
+              <svg id="namesSvg" viewBox="0 0 800 580" aria-hidden="true">
                 <text class="names__line n1" x="400" y="180">Zian</text>
                 <line class="names__rule" x1="200" y1="270" x2="320" y2="270"/>
-                <text class="names__amp" x="400" y="286">&amp;</text>
+                <text class="names__amp" x="400" y="300">&amp;</text>
                 <line class="names__rule" x1="480" y1="270" x2="600" y2="270"/>
-                <text class="names__line n2" x="400" y="455">Tahseen</text>
+                <text class="names__line n2" x="400" y="500">Tahseen</text>
               </svg>
+              <img class="names__img" src="assets/img/names-en.webp" alt="" aria-hidden="true">
             </h1>
             <p class="card__caps" data-i18n="cardRequest"></p>
 
@@ -122,6 +127,8 @@
             <p class="amp" data-i18n="ampWord" aria-hidden="true">&amp;</p>
             <h2 class="person" data-i18n="groomName"></h2>
             <p class="parents" data-i18n="groomParents"></p>
+            <p class="card__caps card__event" data-i18n="cardEventEnd"></p>
+            <div class="rule-orn rule-orn--bn" aria-hidden="true"><span></span><svg viewBox="-7 -7 14 14"><use href="#sym-sparkle"/></svg><span></span></div>
 
             <div class="date-row">
               <span class="date-side" data-i18n="dDay">Saturday</span>
@@ -166,11 +173,15 @@
     <section class="sec sec--venue">
       <div class="panel" id="venuePanel">
         <img class="panel__art" id="archArt" src="assets/img/arch-garland.webp" alt="" aria-hidden="true" decoding="async">
+        <p class="kicker venue__pre" data-i18n="venuePre"></p>
         <h2 class="script-title" data-i18n="venueTitle">The Venue</h2>
-        <p class="kicker" data-i18n="venueEvent">The Akdh</p>
+        <p class="kicker venue__event" data-i18n="venueEvent">For our Akdh</p>
         <p class="venue__when" data-i18n="venueWhen"></p>
+        <div class="rule-orn venue__rule" aria-hidden="true"><span></span><svg viewBox="-7 -7 14 14"><use href="#sym-sparkle"/></svg><span></span></div>
+        <p class="kicker venue__label" data-i18n="venueLabel"></p>
         <h3 class="venue__name" data-i18n="venueName"></h3>
         <p class="venue__addr" data-i18n="venueAddr"></p>
+        <iframe class="venue__map" id="venueMap" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         <div class="btns">
           <a class="btn" id="mapBtn" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
@@ -189,6 +200,33 @@
 
       <span class="bf bf--4" aria-hidden="true"><img src="assets/img/bfly-1.webp" alt="" decoding="async"></span>
       <span class="bf bf--5" aria-hidden="true"><img src="assets/img/bfly-2.webp" alt="" decoding="async"></span>
+    </section>
+
+    <!-- RSVP -->
+    <section class="sec sec--rsvp">
+      <form class="rsvp" id="rsvpForm" novalidate>
+        <img class="bunny" src="assets/img/bunny.webp" alt="" aria-hidden="true">
+        <p class="kicker" data-i18n="rsvpKicker">Kindly respond</p>
+        <h2 class="script-title" data-i18n="rsvpTitle">Will you join us?</h2>
+        <label class="field">
+          <span class="field__label" data-i18n="rsvpName">Your name</span>
+          <input type="text" name="name" autocomplete="name" data-i18n-ph="rsvpNamePh" placeholder="Full name">
+        </label>
+        <div class="field" role="radiogroup" aria-labelledby="rsvpAttendLbl">
+          <span class="field__label" id="rsvpAttendLbl" data-i18n="rsvpAttend">Attendance</span>
+          <div class="choice">
+            <label><input type="radio" name="attend" value="yes" checked><span data-i18n="rsvpYes">Joyfully attending</span></label>
+            <label><input type="radio" name="attend" value="no"><span data-i18n="rsvpNo">Sadly can't come</span></label>
+          </div>
+        </div>
+        <label class="field">
+          <span class="field__label" data-i18n="rsvpMsg">A note for the couple (optional)</span>
+          <textarea name="message" rows="3" data-i18n-ph="rsvpMsgPh" placeholder="Write your duas and wishes"></textarea>
+        </label>
+        <p class="rsvp__err" id="rsvpErr" role="alert"></p>
+        <button class="btn btn--solid rsvp__send" type="submit" data-i18n="rsvpSend">Send my RSVP</button>
+        <p class="rsvp__done" id="rsvpDone" hidden data-i18n="rsvpThanks"></p>
+      </form>
     </section>
 
     <!-- contact -->

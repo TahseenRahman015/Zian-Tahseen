@@ -14,7 +14,7 @@
   --ivory: #fffaf7;
 
   --f-script: 'Pinyon Script', 'Snell Roundhand', cursive;
-  --f-names: 'Pinyon Script', cursive;
+  --f-names: 'Snell Roundhand', 'Mea Culpa', cursive;
   --f-serif: 'Cormorant Garamond', Georgia, serif;
   --f-caps: 'Cormorant Garamond', Georgia, serif;
   --f-ar: 'Amiri', 'Traditional Arabic', serif;
@@ -287,17 +287,14 @@ main.is-on { visibility: visible; }
 html[lang="bn"] .card__small { font-style: normal; }
 .card__caps--top { margin-top: 10px; }
 
-.names { width: min(66vw, 360px); margin: 4px 0 2px; }
+.names { width: min(66vw, 360px); margin: 4px 0 2px; font-weight: 400; }
 .names svg { width: 100%; height: auto; overflow: visible; }
-.names text { font-family: var(--f-names); text-anchor: middle; fill: var(--name); stroke: none; }
-.names__line { filter: url(#f-thin); }
-@media (max-width: 640px) { .names__line { filter: url(#f-thin-m); } }
-.names__line { font-size: 168px; }
-.names__amp { font-size: 150px; stroke-width: 0 !important; }
-.names__rule { stroke: #bdb1b5; stroke-width: 1.6; }
-html[lang="bn"] .names__line { font-size: 146px; filter: url(#f-thin-bn); }
-@media (max-width: 640px) { html[lang="bn"] .names__line { filter: url(#f-thin-bn-m); } }
-html[lang="bn"] .names__amp { font-family: var(--f-serif) !important; font-size: 62px; }
+.names text { font-family: var(--f-names); font-weight: 400; font-synthesis: none; text-anchor: middle; fill: var(--name); stroke: none; }
+.names__line { font-size: 184px; }
+.names .names__amp { font-family: var(--f-names); font-size: 96px; stroke-width: 0 !important; }
+.names__rule { display: none; }
+html[lang="bn"] .names__line { font-size: 146px; }
+html[lang="bn"] .names .names__amp { font-family: var(--f-serif); font-style: normal; font-size: 62px; }
 
 .rule-orn { display: flex; align-items: center; gap: 10px; width: min(56%, 220px); margin: 6px 0; }
 .rule-orn span { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(180, 168, 173, 0), #b8acb1, rgba(180, 168, 173, 0)); }
@@ -313,8 +310,8 @@ html[lang="bn"] .person { font-size: clamp(1.7rem, 7.4vw, 2.4rem); line-height: 
 .parents { font-size: clamp(1rem, 3.8vw, 1.15rem); line-height: 1.55; color: var(--ink); font-weight: 500; }
 .parents::first-line { font-style: italic; font-weight: 400; color: var(--ink-soft); }
 html[lang="bn"] .parents { font-size: clamp(.95rem, 3.6vw, 1.06rem); font-weight: 400; }
-html[lang="bn"] .parents::first-line { font-style: normal; }
-.amp { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 2rem; line-height: 1; color: var(--silver-d); margin: 2px 0; }
+html[lang="bn"] .parents::first-line { font-style: normal; color: inherit; font-weight: inherit; }
+.amp { font-family: 'Cormorant Garamond', serif; font-style: normal; font-weight: 400; font-size: 1.7rem; line-height: 1; color: var(--silver-d); margin: 2px 0; }
 
 /* date: day | big number | time, with the month underneath */
 .date-row {
@@ -324,18 +321,18 @@ html[lang="bn"] .parents::first-line { font-style: normal; }
 }
 .date-side {
   padding: .7em 0;
-  border-top: 1px solid #c9bdc1; border-bottom: 1px solid #c9bdc1;
+  border-top: 1px solid #b4a2a8; border-bottom: 1px solid #b4a2a8;
   font-family: var(--f-caps); font-weight: 600; text-transform: uppercase;
-  letter-spacing: .2em; font-size: clamp(.64rem, 2.5vw, .82rem); color: var(--ink); white-space: nowrap;
+  letter-spacing: .16em; font-size: clamp(.8rem, 3.1vw, .98rem); color: #4f3338; white-space: nowrap;
 }
-html[lang="bn"] .date-side { letter-spacing: .02em; font-weight: 500; font-size: clamp(.82rem, 3.2vw, 1rem); }
-.date-num { font-family: var(--f-serif); font-weight: 500; font-size: clamp(3.2rem, 14vw, 4.6rem); line-height: .9; color: var(--name); }
+html[lang="bn"] .date-side { letter-spacing: .02em; font-weight: 600; font-size: clamp(.95rem, 3.7vw, 1.12rem); }
+.date-num { font-family: var(--f-serif); font-weight: 600; font-size: clamp(3.5rem, 15vw, 5rem); line-height: .9; color: #a8486a; }
 .date-month {
   grid-column: 1 / -1;
   font-family: var(--f-caps); font-weight: 600; text-transform: uppercase;
-  letter-spacing: .32em; font-size: clamp(.64rem, 2.5vw, .82rem); color: var(--ink-soft);
+  letter-spacing: .26em; font-size: clamp(.8rem, 3.1vw, .98rem); color: #4f3338;
 }
-html[lang="bn"] .date-month { letter-spacing: .03em; font-weight: 500; font-size: clamp(.82rem, 3.2vw, 1rem); }
+html[lang="bn"] .date-month { letter-spacing: .03em; font-weight: 600; font-size: clamp(.95rem, 3.7vw, 1.12rem); }
 
 .pin { width: 24px; height: 24px; margin: 12px 0 -10px; fill: none; stroke: var(--silver-d); stroke-width: 1.4; }
 .card__venue { font-family: var(--f-script); font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1.25; color: var(--name); margin-top: 6px; }
@@ -394,7 +391,7 @@ html[lang="bn"] .orb small { letter-spacing: 0; font-weight: 500; font-size: cla
 .panel .script-title { padding-top: 0; margin-bottom: -4px; }
 .venue__when { font-size: clamp(1.02rem, 4vw, 1.2rem); color: var(--ink); font-weight: 500; }
 .venue__name { font-family: var(--f-script); font-weight: 400; font-size: clamp(2.1rem, 9vw, 3rem); line-height: 1.2; color: var(--name); margin: 2px 0; }
-html[lang="bn"] .venue__name { font-size: clamp(1.8rem, 7.6vw, 2.5rem); }
+html[lang="bn"] .venue__name { font-family: 'Pinyon Script', cursive; font-size: clamp(2rem, 8.4vw, 2.8rem); }
 .venue__addr { font-size: clamp(1rem, 3.9vw, 1.15rem); line-height: 1.7; color: var(--ink); }
 .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
 .btn {
@@ -475,3 +472,91 @@ html[lang="bn"] .btn { letter-spacing: .02em; font-weight: 500; font-size: .92re
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; }
 }
+
+/* ---------- Bangla card, laid out as in the reference ---------- */
+html[lang="bn"] .names,
+html[lang="bn"] .card__caps:not(.card__caps--top):not(.card__event),
+html[lang="bn"] .card__body > .rule-orn:not(.rule-orn--bn),
+html[lang="bn"] .tagline { display: none; }
+html:not([lang="bn"]) .rule-orn--bn { display: none; }
+.card__event:empty, .venue__pre:empty, .venue__event:empty, .venue__label:empty { display: none; }
+html[lang="bn"] .card__caps--top, html[lang="bn"] .card__event {
+  font-family: 'Hind Siliguri', 'Noto Serif Bengali', sans-serif; font-weight: 500; letter-spacing: 0; text-transform: none;
+  font-size: clamp(.95rem, 3.7vw, 1.08rem); color: var(--ink); max-width: 30ch; text-wrap: balance;
+}
+html[lang="bn"] .card__caps--top { margin: 4px 0 6px; }
+html[lang="bn"] .card__small { font-family: 'Tiro Bangla', 'Noto Serif Bengali', serif; }
+html[lang="bn"] .person { margin-top: 4px; }
+html[lang="bn"] .parents { font-family: 'Tiro Bangla', 'Noto Serif Bengali', serif; line-height: 1.6; }
+html[lang="bn"] .parents strong { font-weight: 400; color: var(--ink); font-size: 1.06em; }
+html[lang="bn"] .parents em { font-style: normal; color: var(--ink-soft); font-size: .92em; }
+html[lang="bn"] .amp { font-family: 'Galada', cursive; font-style: normal; color: var(--name); font-size: 2.3rem; }
+html[lang="bn"] .card__venue { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(1.4rem, 5.8vw, 1.8rem); }
+html[lang="bn"] .card__venue-addr { font-family: 'Hind Siliguri', 'Noto Serif Bengali', sans-serif; max-width: 32ch; text-wrap: balance; }
+html[lang="bn"] .script-title { font-family: 'Hind Siliguri', 'Noto Serif Bengali', sans-serif; font-weight: 600; font-size: clamp(1.6rem, 6.6vw, 2.1rem); line-height: 1.4; }
+html[lang="bn"] .kicker { font-family: 'Hind Siliguri', 'Noto Serif Bengali', sans-serif; }
+
+/* ---------- venue: divider, label and map ---------- */
+.venue__rule { width: min(70%, 260px); margin: 4px 0 -2px; }
+.venue__label { margin-bottom: -6px; }
+.venue__map { width: 100%; aspect-ratio: 4 / 3; border: 0; border-radius: 16px; margin-top: 6px; background: rgba(255, 255, 255, .5); box-shadow: 0 0 0 1px #dfaebc, 0 10px 24px rgba(150, 70, 95, .14); }
+
+/* ---------- RSVP ---------- */
+.sec--rsvp { padding-top: clamp(70px, 10vh, 96px); padding-bottom: 4vh; }
+.rsvp {
+  position: relative; z-index: 2;
+  width: min(90vw, 520px);
+  padding: clamp(28px, 6vw, 40px) clamp(22px, 6vw, 40px);
+  border-radius: 26px;
+  background: var(--tex), radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%), linear-gradient(172deg, #fbe9ed 0%, #f6d9e0 55%, #f1ccd5 100%);
+  box-shadow: inset 0 0 0 7px rgba(255, 246, 248, .55), inset 0 0 0 8px #dfaebc, 0 24px 50px rgba(150, 70, 95, .17);
+  display: flex; flex-direction: column; gap: 14px; text-align: left;
+}
+.rsvp .kicker, .rsvp .script-title { text-align: center; }
+.rsvp .script-title { padding-top: 0; margin: -6px 0 4px; font-size: clamp(2rem, 8vw, 2.7rem); }
+html[lang="bn"] .rsvp .script-title { font-size: clamp(1.6rem, 6.6vw, 2.1rem); margin-top: -2px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field[hidden], .rsvp__send[hidden] { display: none; }
+.field__label { font-family: var(--f-caps); font-weight: 600; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+html[lang="bn"] .field__label { font-family: 'Hind Siliguri', 'Noto Serif Bengali', sans-serif; font-weight: 500; letter-spacing: 0; text-transform: none; font-size: .92rem; }
+.rsvp input[type="text"], .rsvp textarea {
+  width: 100%; font: inherit; font-size: 1.05rem; color: var(--ink);
+  padding: .7em .9em; border-radius: 12px; border: 1px solid rgba(182, 90, 122, .35);
+  background: rgba(255, 255, 255, .72); outline: none; resize: vertical;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+html[lang="bn"] .rsvp input[type="text"], html[lang="bn"] .rsvp textarea { font-family: 'Hind Siliguri', 'Noto Serif Bengali', sans-serif; font-size: 1rem; }
+.rsvp input[type="text"]:focus, .rsvp textarea:focus { border-color: var(--name); box-shadow: 0 0 0 3px rgba(182, 90, 122, .15); }
+.rsvp ::placeholder { color: rgba(110, 80, 92, .55); }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice label { position: relative; }
+.choice input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.choice span {
+  display: block; text-align: center; padding: .8em .5em; border-radius: 12px;
+  border: 1px solid rgba(182, 90, 122, .4); background: rgba(255, 255, 255, .6);
+  color: var(--name); font-weight: 600; font-size: 1rem; transition: background .2s ease, color .2s ease;
+}
+html[lang="bn"] .choice span { font-family: 'Hind Siliguri', 'Noto Serif Bengali', sans-serif; font-weight: 500; font-size: 1.02rem; }
+.choice input:checked + span { background: var(--name); color: var(--ivory); border-color: transparent; }
+.choice input:focus-visible + span { box-shadow: 0 0 0 3px rgba(182, 90, 122, .3); }
+.rsvp__send { justify-content: center; width: 100%; margin-top: 2px; border: 0; cursor: pointer; padding: 1em 1.3em; }
+.rsvp__err { color: #a3324f; font-size: .95rem; text-align: center; }
+.rsvp__err:empty { display: none; }
+.rsvp__done { text-align: center; font-family: var(--f-script); color: var(--name); font-size: clamp(1.6rem, 6.4vw, 2.1rem); line-height: 1.3; padding: 8px 0; }
+html[lang="bn"] .rsvp__done { font-family: 'Hind Siliguri', 'Noto Serif Bengali', sans-serif; font-weight: 500; font-size: 1.15rem; }
+
+/* little bunny sitting on the top edge of the RSVP box */
+.bunny {
+  position: absolute; right: 9%; top: 0; width: clamp(64px, 18vw, 86px); height: auto;
+  translate: 0 -86%; pointer-events: none; z-index: 3;
+  filter: drop-shadow(0 3px 3px rgba(150, 70, 95, .12));
+  animation: bunny-bob 4.5s ease-in-out infinite;
+}
+@keyframes bunny-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .bunny { animation: none; } }
+
+/* English names: hand-lettered artwork (exact style requested); Bangla keeps its own layout */
+.names__img { display: none; }
+html[lang="en"] .names { width: min(35vw, 172px); }
+html[lang="en"] .names #namesSvg { display: none; }
+html[lang="en"] .names__img { display: block; width: 100%; height: auto; }

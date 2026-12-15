@@ -57,9 +57,40 @@
       '<a class="cbtn" href="https://wa.me/' + digits + '" target="_blank" rel="noopener" data-i18n-aria="btnWa" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8s-.39-.12-.55.12-.63.8-.78.96-.29.19-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34a.45.45 0 0 0-.02-.43c-.06-.12-.55-1.33-.76-1.82s-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.7 2.7 0 0 0-.85 2.02 4.7 4.7 0 0 0 1 2.5 10.8 10.8 0 0 0 4.13 3.65c1.54.66 2.14.72 2.9.6a2.5 2.5 0 0 0 1.65-1.16 2 2 0 0 0 .14-1.16c-.06-.1-.22-.16-.47-.28Z"/></svg></a>' +
       '</div></div>';
     if (c.name) row.querySelector('.contact__name').textContent = c.name;
+    row.querySelector('.contact__num').dataset.phone = c.phone;
     row.querySelector('.contact__num').textContent = c.phone;
     $('#contactList').appendChild(row);
   });
+
+  /* RSVP: to a Google Sheet when EVENT.rsvpUrl is set, otherwise a ready-written WhatsApp message */
+  (function () {
+    const form = $('#rsvpForm'); if (!form) return;
+    const err = $('#rsvpErr'), done = $('#rsvpDone'), send = form.querySelector('.rsvp__send');
+    let sending = false;
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (sending) return;
+      const name = form.elements.name.value.trim();
+      if (!name) { err.textContent = tr('rsvpNeedName'); form.elements.name.focus(); return; }
+      err.textContent = '';
+      const yes = form.elements.attend.value === 'yes';
+      const note = form.elements.message.value.trim();
+      const finish = () => { form.querySelectorAll('.field, .rsvp__send').forEach(el => { el.hidden = true; }); done.hidden = false; };
+      if (EV.rsvpUrl) {
+        sending = true; send.textContent = tr('rsvpSending');
+        const body = new URLSearchParams({ name, attending: yes ? 'Yes' : 'No', message: note, language: lang, time: new Date().toISOString() });
+        fetch(EV.rsvpUrl, { method: 'POST', mode: 'no-cors', body })
+          .then(finish)
+          .catch(() => { err.textContent = tr('rsvpFail'); })
+          .finally(() => { sending = false; send.textContent = tr('rsvpSend'); });
+      } else {
+        const to = ((EV.contacts || [])[0] || {}).phone || '';
+        const text = 'RSVP — ' + EV.title + '\nName: ' + name + '\nAttending: ' + (yes ? 'Yes' : 'No') + (note ? '\nNote: ' + note : '');
+        window.open('https://wa.me/' + to.replace(/\D/g, '') + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        finish();
+      }
+    });
+  })();
 
   /* a few fallen petals resting, loosely, at the foot of the page */
   (function () {
@@ -86,6 +117,8 @@
     root.lang = l;
     $$('[data-i18n]').forEach(el => { el.innerHTML = tr(el.dataset.i18n); });
     $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', tr(el.dataset.i18nAria)));
+    $$('[data-i18n-ph]').forEach(el => { el.placeholder = tr(el.dataset.i18nPh); });
+    $$('.contact__num').forEach(n => { n.textContent = l === 'bn' ? n.dataset.phone.replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) : n.dataset.phone; });
     $('#namesSvg .n1').textContent = tr('nameA');
     $('#namesSvg .n2').textContent = tr('nameB');
     $('#namesSvg .names__amp').textContent = tr('and');
@@ -112,7 +145,7 @@
   $('#langBtn').addEventListener('click', () => {
     const next = lang === 'en' ? 'bn' : 'en';
     const fontsReady = next === 'bn'
-      ? Promise.race([Promise.all([document.fonts.load('40px "Galada"'), document.fonts.load('20px "Noto Serif Bengali"')]), wait(1800)])
+      ? Promise.race([Promise.all([document.fonts.load('40px "Galada"'), document.fonts.load('20px "Noto Serif Bengali"'), document.fonts.load('20px "Hind Siliguri"'), document.fonts.load('20px "Tiro Bangla"')]), wait(1800)])
       : Promise.resolve();
     const targets = [$('main'), $('.intro__inner')].filter(Boolean);
     if (!hasG) { fontsReady.then(() => applyLang(next)); return; }
@@ -183,6 +216,7 @@
   const toUTC = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const endTime = targetTime + EV.durationHours * 3600000;
   $('#mapBtn').href = `https://www.google.com/maps/search/?api=1&query=${enc(EV.mapQuery)}`;
+  $('#venueMap').src = `https://www.google.com/maps?q=${enc(EV.mapQuery)}&output=embed`;
   $('#dirBtn').href = `https://www.google.com/maps/dir/?api=1&destination=${enc(EV.mapQuery)}`;
   $('#calBtn').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(EV.title)}&dates=${toUTC(targetTime)}/${toUTC(endTime)}&details=${enc(EV.details)}&location=${enc(EV.location)}`;
   if ($('#icsBtn')) $('#icsBtn').addEventListener('click', () => {
@@ -272,6 +306,7 @@
     G.from('#archArt', { opacity: 0, scale: .96, transformOrigin: '50% 30%', duration: 1.8, ease: 'power2.out', scrollTrigger: once('.panel', 'top 88%') });
     G.from('.panel > :not(.panel__art)', { opacity: 0, y: 14, stagger: .08, duration: .8, delay: .3, ease: 'power2.out', scrollTrigger: once('.panel', 'top 85%') });
 
+    G.from('.rsvp', { opacity: 0, y: 40, duration: 1.2, ease: 'power3.out', scrollTrigger: once('.rsvp', 'top 90%') });
     G.from('.contact', { opacity: 0, y: 40, duration: 1.2, ease: 'power3.out', scrollTrigger: once('.contact', 'top 90%') });
     G.from('.contact > *', { opacity: 0, y: 14, stagger: .1, duration: .8, delay: .25, ease: 'power2.out', scrollTrigger: once('.contact', 'top 85%') });
     G.from('.petal', { opacity: 0, y: -24, rotation: -30, stagger: .12, duration: 1.6, ease: 'power2.out', scrollTrigger: once('.ground', 'top 100%') });
@@ -303,6 +338,8 @@
       .from(head, { opacity: 0, y: 12, stagger: .1, duration: 1, ease: 'power2.out' }, .5)
       .from('.names__rule', { scaleX: 0, transformOrigin: '50% 50%', duration: 1, ease: 'power2.out' }, 1.6);
     drawNames(tl, .9);
+    // English names are artwork: reveal them like ink being written, line by line from the left
+    tl.fromTo(".names__img", { clipPath: "inset(0 100% 0 0)", opacity: .2 }, { clipPath: "inset(0 0% 0 0)", opacity: 1, duration: 2.6, ease: "power1.inOut" }, .9);
     tl.from('.card__body > :not(.bismillah):not(.card__small):not(.names):not(.card__caps--top)', { opacity: 0, y: 18, stagger: .07, duration: .9, ease: 'power2.out' }, 2.6)
       .from('.card__corner .fl', { opacity: 0, scale: .6, transformOrigin: '50% 50%', stagger: .12, duration: 1.4, ease: 'power2.out' }, 1)
       .from('#scrollCue', { opacity: 0, duration: 1 }, 3.6);
