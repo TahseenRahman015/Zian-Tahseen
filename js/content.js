@@ -121,10 +121,10 @@ window.CONTENT = {
     bismillahTr: '“পরম করুণাময়, অসীম দয়ালু আল্লাহর নামে”',
     // Bangla shows the groom first, as in the reference: the first name slot holds the groom
     brideName: 'জিয়ান রহমান ফারিসা',
-    brideParents: '<strong>আসমা পারভীন ও মোহাম্মদ জিল্লুর রহমান</strong><br><em>-এর আদরের মেয়ে</em>',
+    brideParents: '<strong>আসমা পারভীন ও মোহাম্মদ জিল্লুর রহমানের</strong><br><em>আদরের মেয়ে</em>',
     groomName: 'তাহসিন রহমান',
-    groomParents: '<strong>হাবিবুর রহমান মোল্লা ও রাশেদা জাহান</strong><br><em>-এর আদরের ছেলে</em>',
-    cardEventEnd: '-এর আকদ অনুষ্ঠানে',
+    groomParents: '<strong>রাশেদা জাহান ও হাবিবুর রহমান মোল্লার</strong><br><em>আদরের ছেলে</em>',
+    cardEventEnd: 'এর আকদ অনুষ্ঠানে',
     ampWord: 'ও',
     dDay: 'শনিবার',
     dNum: '০২',

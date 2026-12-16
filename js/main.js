@@ -107,9 +107,7 @@
      LANGUAGE
      ====================================================================== */
   const qs = new URLSearchParams(location.search).get('lang');
-  let lang = (qs === 'bn' || qs === 'en') ? qs : (safeGet('zt-lang') || 'en');
-  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  let lang = qs === 'bn' ? 'bn' : 'en';   // always opens in English; Bangla only via the button or a ?lang=bn link
   const tr = k => (D[lang] && D[lang][k] != null) ? D[lang][k] : (D.en[k] != null ? D.en[k] : '');
 
   function applyLang(l) {
@@ -137,7 +135,6 @@
     btn.lang = l === 'en' ? 'bn' : 'en';
     document.title = tr('docTitle');
     updateMusicLabel();
-    safeSet('zt-lang', l);
     updateCountdown(true);
     drawCardFrame();
   }
@@ -216,7 +213,6 @@
   const toUTC = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const endTime = targetTime + EV.durationHours * 3600000;
   $('#mapBtn').href = `https://www.google.com/maps/search/?api=1&query=${enc(EV.mapQuery)}`;
-  $('#venueMap').src = `https://www.google.com/maps?q=${enc(EV.mapQuery)}&output=embed`;
   $('#dirBtn').href = `https://www.google.com/maps/dir/?api=1&destination=${enc(EV.mapQuery)}`;
   $('#calBtn').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(EV.title)}&dates=${toUTC(targetTime)}/${toUTC(endTime)}&details=${enc(EV.details)}&location=${enc(EV.location)}`;
   if ($('#icsBtn')) $('#icsBtn').addEventListener('click', () => {
